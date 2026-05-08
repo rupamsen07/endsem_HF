@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg-color);
+  --color-foreground: var(--text-color);
+  --color-card: var(--card-bg);
+  --color-card-border: var(--card-border);
+}
+
+:root {
+  --bg-color: #fbf9f4; /* creamy off-white/beige */
+  --text-color: #1f2937; /* gray-800 */
+  --card-bg: #ffffff;
+  --card-border: #e6decc;
+}
+
+.dark {
+  --bg-color: #111827; /* gray-900 */
+  --text-color: #f9fafb; /* gray-50 */
+  --card-bg: #1f2937; /* gray-800 */
+  --card-border: #374151; /* gray-700 */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Leaflet map custom overrides for dark mode */
+.dark .leaflet-container {
+  filter: invert(1) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
